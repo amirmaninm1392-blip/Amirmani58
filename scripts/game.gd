@@ -72,8 +72,9 @@ func _build_world() -> void:
 	_box(self, "Right wall", Vector3(4.1, 1.8, -10), Vector3(0.3, 3.6, 48), Color(0.30, 0.29, 0.27))
 	_box(self, "Ceiling", Vector3(0, 3.7, -10), Vector3(8, 0.25, 48), Color(0.12, 0.13, 0.15))
 	for z in [-28.0, -20.0, -12.0, -4.0, 4.0]:
-		_box(self, "Classroom divider", Vector3(0, 1.7, z), Vector3(8, 3.4, 0.22), Color(0.25, 0.25, 0.27))
-		_box(self, "Door opening", Vector3(0, 1.1, z - 0.13), Vector3(1.6, 2.2, 0.12), Color(0.12, 0.08, 0.06), false)
+		# Leave a central passage so the player can walk down the hall.
+		_box(self, "Classroom partition left", Vector3(-2.5, 1.7, z), Vector3(3.0, 3.4, 0.22), Color(0.25, 0.25, 0.27))
+		_box(self, "Classroom partition right", Vector3(2.5, 1.7, z), Vector3(3.0, 3.4, 0.22), Color(0.25, 0.25, 0.27))
 	for z in [-24.0, -16.0, -8.0, 0.0]:
 		var lamp := OmniLight3D.new()
 		lamp.position = Vector3(0, 3.1, z)
@@ -272,6 +273,9 @@ func _interact() -> void:
 	if player.global_position.distance_to(Vector3(0, 1.35, -33.4)) < 3.0:
 		if has_key:
 			door_open = true
+			var exit_door := get_node_or_null("Exit door")
+			if exit_door:
+				exit_door.queue_free()
 			message_label.text = "در باز شد! مرحله اول تمام شد."
 			status_label.text = "مرحله اول کامل شد\nبه‌زودی ادامه دارد..."
 		else:
