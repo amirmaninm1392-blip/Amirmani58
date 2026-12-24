@@ -22,7 +22,11 @@ func _unhandled_input(event: InputEvent) -> void:
         Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
-    var input_vector := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+    var x := Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
+    var z := Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+    x += float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A))
+    z += float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))
+    var input_vector := Vector2(x, z).limit_length()
     var direction := (transform.basis * Vector3(input_vector.x, 0.0, input_vector.y)).normalized()
 
     if direction.length() > 0.0:
