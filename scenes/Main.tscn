@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 
@@ -8,6 +8,16 @@ background_color = Color(0.025, 0.03, 0.045, 1)
 ambient_light_source = 3
 ambient_light_color = Color(0.35, 0.38, 0.48, 1)
 ambient_light_energy = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(12, 0.3, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape_floor"]
+size = Vector3(12, 0.3, 12)
+
+[sub_resource type="CapsuleShape3D" id="Capsule_player"]
+radius = 0.35
+height = 1.8
 
 [node name="Main" type="Node3D"]
 
@@ -22,21 +32,19 @@ shadow_enabled = true
 [node name="Floor" type="StaticBody3D" parent.]
 
 [node name="Mesh" type="MeshInstance3D" parent="Floor"]
-mesh = BoxMesh.new()
 position = Vector3(0, -0.15, 0)
-scale = Vector3(12, 0.3, 12)
+mesh = SubResource("BoxMesh_floor")
 
 [node name="Collision" type="CollisionShape3D" parent="Floor"]
 position = Vector3(0, -0.15, 0)
-shape = BoxShape3D.new()
-scale = Vector3(12, 0.3, 12)
+shape = SubResource("BoxShape_floor")
 
 [node name="Player" type="CharacterBody3D" parent="."]
 script = ExtResource("1_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
 position = Vector3(0, 0.9, 0)
-shape = CapsuleShape3D.new()
+shape = SubResource("Capsule_player")
 
 [node name="Head" type="Node3D" parent="Player"]
 position = Vector3(0, 1.6, 0)
