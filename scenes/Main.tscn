@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0.025, 0.03, 0.045, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.35, 0.38, 0.48, 1)
+ambient_light_energy = 0.35
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, -0.5, 0)
+light_energy = 0.25
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent.]
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = BoxMesh.new()
+position = Vector3(0, -0.15, 0)
+scale = Vector3(12, 0.3, 12)
+
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.15, 0)
+shape = BoxShape3D.new()
+scale = Vector3(12, 0.3, 12)
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+position = Vector3(0, 0.9, 0)
+shape = CapsuleShape3D.new()
+
+[node name="Head" type="Node3D" parent="Player"]
+position = Vector3(0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head"]
+current = true
